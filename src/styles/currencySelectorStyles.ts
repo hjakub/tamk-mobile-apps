@@ -1,0 +1,143 @@
+import { StyleSheet } from 'react-native';
+
+export const currencySelectorStyles = StyleSheet.create({
+  triggerButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1E293B',
+    borderWidth: 1,
+    borderColor: '#334155',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    gap: 8,
+    minWidth: 112,
+    maxWidth: 230,
+  },
+  triggerButtonPressed: {
+    backgroundColor: '#263349',
+    borderColor: '#64748B',
+  },
+  triggerButtonDisabled: {
+    opacity: 0.55,
+  },
+  flagImage: {
+    width: 20,
+    height: 20,
+  },
+  flagImageDisabled: {
+    opacity: 0.28,
+  },
+  triggerTextGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    flexShrink: 1,
+  },
+  triggerCode: {
+    fontFamily: 'SourceCodePro_700Bold',
+    fontSize: 15,
+    color: '#F8FAFC',
+  },
+  triggerName: {
+    fontFamily: 'SourceCodePro_400Regular',
+    fontSize: 13,
+    color: '#94A3B8',
+    flexShrink: 1,
+  },
+  chevron: {
+    fontFamily: 'SourceCodePro_600SemiBold',
+    fontSize: 12,
+    color: '#94A3B8',
+    marginLeft: 'auto',
+  },
+  modalOverlay: {
+    margin: 20,
+    alignSelf: 'center',
+    width: '92%',
+    maxWidth: 460,
+    maxHeight: '80%',
+    backgroundColor: '#111827',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#1E293B',
+    padding: 16,
+  },
+  searchInput: {
+    backgroundColor: '#0B1120',
+    borderWidth: 1,
+    borderColor: '#334155',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontFamily: 'SourceCodePro_400Regular',
+    fontSize: 14,
+    color: '#F8FAFC',
+    marginBottom: 12,
+  },
+  listScroll: {
+    flexGrow: 0,
+  },
+  sectionLabel: {
+    fontFamily: 'SourceCodePro_700Bold',
+    fontSize: 11,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+    color: '#64748B',
+    marginTop: 6,
+    marginBottom: 6,
+    paddingHorizontal: 4,
+  },
+  optionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    borderRadius: 8,
+    gap: 10,
+  },
+  optionRowSelected: {
+    backgroundColor: '#1E293B',
+  },
+  optionRowDisabled: {
+    backgroundColor: '#060911',
+    opacity: 0.45,
+  },
+  optionCode: {
+    fontFamily: 'SourceCodePro_700Bold',
+    fontSize: 14,
+    color: '#F8FAFC',
+    width: 40,
+  },
+  optionName: {
+    fontFamily: 'SourceCodePro_400Regular',
+    fontSize: 13,
+    color: '#CBD5E1',
+    flex: 1,
+  },
+  optionTextDisabled: {
+    color: '#475569',
+  },
+  selectedDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#F8FAFC',
+  },
+  emptySearchText: {
+    fontFamily: 'SourceCodePro_400Regular',
+    fontSize: 13,
+    color: '#94A3B8',
+    textAlign: 'center',
+    paddingVertical: 20,
+  },
+  closeButton: {
+    marginTop: 12,
+    borderColor: '#334155',
+    borderRadius: 10,
+  },
+  closeButtonLabel: {
+    fontFamily: 'SourceCodePro_600SemiBold',
+    color: '#E2E8F0',
+  },
+});
