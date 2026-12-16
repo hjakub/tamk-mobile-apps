@@ -1,8 +1,4 @@
 {
-  "web": {
-    "bundler": "metro",
-    "output": "single"
-  },
   "expo": {
     "name": "rate-converter",
     "slug": "rate-converter",
@@ -10,7 +6,8 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "tamkmobileapps",
-    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#0B1120",
+    "userInterfaceStyle": "dark",
     "ios": {
       "icon": "./assets/expo.icon"
     },
@@ -21,11 +18,13 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "backgroundColor": "#0B1120"
     },
     "web": {
       "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "backgroundColor": "#0B1120"
     },
     "plugins": [
       "expo-router",

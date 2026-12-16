@@ -257,4 +257,8 @@ export const converterStyles = StyleSheet.create({
     color: '#64748B',
     textAlign: 'center',
   },
+  screenContainer: {
+    flex: 1,
+    backgroundColor: "#0B1120",
+  },
 });

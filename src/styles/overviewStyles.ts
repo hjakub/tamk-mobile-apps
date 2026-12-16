@@ -1,0 +1,135 @@
+import { StyleSheet } from "react-native";
+
+export const overviewStyles = StyleSheet.create({
+  screenContainer: {
+    flex: 1,
+    backgroundColor: "#0B1120",
+  },
+  scrollRoot: {
+    flex: 1,
+    backgroundColor: "#0B1120",
+  },
+  scrollContentMobile: {
+    padding: 16,
+    paddingBottom: 28,
+  },
+  scrollContentDesktop: {
+    paddingVertical: 28,
+    paddingHorizontal: 24,
+    paddingBottom: 36,
+    alignItems: "center",
+  },
+  mainColumnMobile: {
+    width: "100%",
+  },
+  mainColumnDesktop: {
+    width: "100%",
+    maxWidth: 820,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    marginBottom: 14,
+  },
+  sectionTitle: {
+    fontFamily: "SourceCodePro_700Bold",
+    fontSize: 20,
+    color: "#F8FAFC",
+  },
+  baseCard: {
+    backgroundColor: "#0F172A",
+    borderWidth: 1,
+    borderColor: "#1E293B",
+    borderRadius: 16,
+    padding: 16,
+    gap: 12,
+  },
+  baseRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  amountInput: {
+    backgroundColor: "#131C31",
+    borderWidth: 1,
+    borderColor: "#1E293B",
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontFamily: "SourceCodePro_700Bold",
+    fontSize: 18,
+    color: "#F8FAFC",
+    textAlign: "right",
+    minWidth: 120,
+    flex: 1,
+  },
+  dashedDivider: {
+    borderBottomWidth: 1,
+    borderStyle: "dashed",
+    borderColor: "#1E293B",
+    marginVertical: 22,
+  },
+  ratesList: {
+    gap: 10,
+  },
+  rateCard: {
+    backgroundColor: "#0F172A",
+    borderWidth: 1,
+    borderColor: "#1E293B",
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  rateLeftGroup: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    flex: 1,
+  },
+  rateFlag: {
+    width: 20,
+    height: 20,
+  },
+  rateCode: {
+    fontFamily: "SourceCodePro_700Bold",
+    fontSize: 14,
+    color: "#F8FAFC",
+    width: 42,
+  },
+  rateName: {
+    fontFamily: "SourceCodePro_400Regular",
+    fontSize: 13,
+    color: "#94A3B8",
+    flex: 1,
+  },
+  rateValue: {
+    fontFamily: "SourceCodePro_700Bold",
+    fontSize: 15,
+    color: "#F8FAFC",
+  },
+  errorText: {
+    fontFamily: "SourceCodePro_400Regular",
+    fontSize: 12,
+    color: "#F87171",
+  },
+  statusCard: {
+    backgroundColor: "#0F172A",
+    borderWidth: 1,
+    borderColor: "#1E293B",
+    borderRadius: 12,
+    padding: 20,
+    alignItems: "center",
+  },
+  statusText: {
+    fontFamily: "SourceCodePro_400Regular",
+    fontSize: 13,
+    color: "#64748B",
+  },
+});

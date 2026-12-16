@@ -4,7 +4,7 @@ import {
   SourceCodePro_700Bold,
   useFonts,
 } from "@expo-google-fonts/source-code-pro";
-import { DarkTheme, Stack, ThemeProvider } from "expo-router";
+import { DarkTheme, Tabs, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { MD3DarkTheme, PaperProvider } from "react-native-paper";
@@ -30,14 +30,18 @@ export default function RootLayout() {
     <PaperProvider theme={MD3DarkTheme}>
       <ThemeProvider value={DarkTheme}>
         <StatusBar style="light" />
-        <Stack
+        <Tabs
+          tabBar={() => null}
           screenOptions={{
             title: "Rate Converter",
             headerStyle: styles.header,
             headerTintColor: "#F8FAFC",
-            contentStyle: styles.content,
+            sceneStyle: styles.content,
           }}
-        />
+        >
+          <Tabs.Screen name="index" />
+          <Tabs.Screen name="overview" />
+        </Tabs>
       </ThemeProvider>
     </PaperProvider>
   );
