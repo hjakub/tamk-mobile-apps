@@ -1,26 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  ActivityIndicator,
-  Image,
-  ScrollView,
-  TextInput,
-  useWindowDimensions,
-  View,
-} from "react-native";
-import { Text } from "react-native-paper";
+import { ScrollView, useWindowDimensions, View } from "react-native";
 import { BottomNavBar } from "../components/BottomNavBar";
-import { CurrencySelector } from "../components/CurrencySelector";
-import { CURRENCIES, getCurrencyFlagUri } from "../data/currencies";
+import { OverviewBaseSection } from "../components/OverviewBaseSection";
+import {
+  OverviewListSection,
+  type OverviewRateRow,
+} from "../components/OverviewListSection";
+import { CURRENCIES } from "../data/currencies";
 import { formatMoney } from "../data/formatDate";
 import { overviewStyles as styles } from "../styles/overviewStyles";
-
-interface RateRow {
-  code: string;
-  name: string;
-  convertedAmount: string;
-}
-
-const MAX_INPUT_LENGTH = 15;
 
 export function MultiCurrencyOverviewScreen() {
   const { width } = useWindowDimensions();
@@ -73,7 +61,7 @@ export function MultiCurrencyOverviewScreen() {
     return !cleaned || Number.isNaN(num) || num < 0 ? 1 : num;
   }, [amountText]);
 
-  const rows: RateRow[] = useMemo(() => {
+  const rows: OverviewRateRow[] = useMemo(() => {
     return CURRENCIES.filter((c) => c.code !== baseCurrency)
       .sort((a, b) => a.code.localeCompare(b.code))
       .map((c) => {
@@ -99,62 +87,17 @@ export function MultiCurrencyOverviewScreen() {
         <View
           style={isDesktop ? styles.mainColumnDesktop : styles.mainColumnMobile}
         >
-          <View style={styles.headerRow}>
-            <Text style={styles.sectionTitle}>Rates overview</Text>
-          </View>
+          <OverviewBaseSection
+            baseCurrency={baseCurrency}
+            onChangeBaseCurrency={setBaseCurrency}
+            amountText={amountText}
+            onChangeAmountText={setAmountText}
+            disabled={loading}
+            showFullName={isDesktop}
+            errorMsg={errorMsg}
+          />
 
-          <View style={styles.baseCard}>
-            <View style={styles.baseRow}>
-              <CurrencySelector
-                value={baseCurrency}
-                onChange={setBaseCurrency}
-                disabled={loading}
-                showFullName={isDesktop}
-              />
-              <TextInput
-                value={amountText}
-                onChangeText={(text) =>
-                  setAmountText(text.slice(0, MAX_INPUT_LENGTH))
-                }
-                maxLength={MAX_INPUT_LENGTH}
-                keyboardType="decimal-pad"
-                placeholder="1.00"
-                placeholderTextColor="#475569"
-                style={styles.amountInput}
-              />
-            </View>
-            {errorMsg ? <Text style={styles.errorText}>{errorMsg}</Text> : null}
-          </View>
-
-          <View style={styles.headerRow}>
-            {loading ? (
-              <ActivityIndicator color="#F8FAFC" size="small" />
-            ) : null}
-          </View>
-
-          {rows.length === 0 && !loading ? (
-            <View style={styles.statusCard}>
-              <Text style={styles.statusText}>No rates available.</Text>
-            </View>
-          ) : (
-            <View style={styles.ratesList}>
-              {rows.map((item) => (
-                <View key={item.code} style={styles.rateCard}>
-                  <View style={styles.rateLeftGroup}>
-                    <Image
-                      source={{ uri: getCurrencyFlagUri(item.code) }}
-                      style={styles.rateFlag}
-                    />
-                    <Text style={styles.rateCode}>{item.code}</Text>
-                    <Text style={styles.rateName} numberOfLines={1}>
-                      {item.name}
-                    </Text>
-                  </View>
-                  <Text style={styles.rateValue}>{item.convertedAmount}</Text>
-                </View>
-              ))}
-            </View>
-          )}
+          <OverviewListSection rows={rows} loading={loading} />
         </View>
       </ScrollView>
       <BottomNavBar />

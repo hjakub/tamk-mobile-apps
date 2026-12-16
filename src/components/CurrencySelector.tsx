@@ -1,5 +1,12 @@
 import { useMemo, useState } from "react";
-import { Image, Pressable, ScrollView, TextInput, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  ScrollView,
+  TextInput,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { Button, Modal, Portal, Text } from "react-native-paper";
 import {
   CURRENCIES,
@@ -24,6 +31,9 @@ export function CurrencySelector({
   disabled,
   showFullName = false,
 }: CurrencySelectorProps) {
+  const { width } = useWindowDimensions();
+  const isDesktop = width >= 768;
+
   const [visible, setVisible] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -104,6 +114,7 @@ export function CurrencySelector({
         onPress={() => setVisible(true)}
         style={({ pressed }) => [
           styles.triggerButton,
+          isDesktop && showFullName && { maxWidth: 340 },
           pressed && styles.triggerButtonPressed,
           disabled && styles.triggerButtonDisabled,
         ]}
