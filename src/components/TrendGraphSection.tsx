@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { View } from "react-native";
 import { Text } from "react-native-paper";
+import { formatDateDDMMYYYY } from "../data/formatDate";
 import { trendStyles as styles } from "../styles/trendStyles";
 
 export interface TrendTimePoint {
@@ -44,8 +45,8 @@ export function TrendGraphSection({
       max,
       diff,
       pct,
-      startDate: series[0].date,
-      endDate: series[series.length - 1].date,
+      startDate: formatDateDDMMYYYY(series[0].date),
+      endDate: formatDateDDMMYYYY(series[series.length - 1].date),
     };
   }, [series]);
 
