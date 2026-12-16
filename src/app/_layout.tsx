@@ -33,9 +33,7 @@ export default function RootLayout() {
         <Tabs
           tabBar={() => null}
           screenOptions={{
-            title: "Rate Converter",
-            headerStyle: styles.header,
-            headerTintColor: "#F8FAFC",
+            headerShown: false,
             sceneStyle: styles.content,
           }}
         >

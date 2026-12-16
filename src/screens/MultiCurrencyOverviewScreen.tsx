@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ScrollView, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomNavBar } from "../components/BottomNavBar";
 import { OverviewBaseSection } from "../components/OverviewBaseSection";
 import {
@@ -12,6 +13,7 @@ import { overviewStyles as styles } from "../styles/overviewStyles";
 
 export function MultiCurrencyOverviewScreen() {
   const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const isDesktop = width >= 768;
 
   const [baseCurrency, setBaseCurrency] = useState("EUR");
@@ -76,7 +78,7 @@ export function MultiCurrencyOverviewScreen() {
   }, [baseCurrency, ratesMap, parsedAmount]);
 
   return (
-    <View style={styles.screenContainer}>
+    <View style={[styles.screenContainer, { paddingTop: insets.top }]}>
       <ScrollView
         style={styles.scrollRoot}
         contentContainerStyle={

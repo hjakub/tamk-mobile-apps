@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ScrollView, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomNavBar } from "../components/BottomNavBar";
 import {
   TrendControlsSection,
@@ -47,6 +48,7 @@ function downsamplePoints(
 
 export function TrendScreen() {
   const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const isDesktop = width >= 768;
 
   const [fromCurrency, setFromCurrency] = useState("EUR");
@@ -117,7 +119,7 @@ export function TrendScreen() {
   const bars = useMemo(() => downsamplePoints(series, 60), [series]);
 
   return (
-    <View style={styles.screenContainer}>
+    <View style={[styles.screenContainer, { paddingTop: insets.top }]}>
       <ScrollView
         style={styles.scrollRoot}
         contentContainerStyle={
