@@ -7,13 +7,14 @@ import { bottomNavStyles as styles } from "../styles/bottomNavStyles";
 
 interface NavDestination {
   label: string;
-  route: Href;
-  icon: "swap-horizontal" | "view-list";
+  route: string;
+  icon: "swap-horizontal" | "view-list" | "chart-line";
 }
 
 const DESTINATIONS: NavDestination[] = [
   { label: "Converter", route: "/", icon: "swap-horizontal" },
   { label: "Overview", route: "/overview", icon: "view-list" },
+  { label: "Trend", route: "/trends", icon: "chart-line" },
 ];
 
 export function BottomNavBar() {
@@ -34,18 +35,17 @@ export function BottomNavBar() {
     >
       <View style={isDesktop ? styles.barRowDesktop : styles.barRowMobile}>
         {DESTINATIONS.map((item) => {
-          const routeStr = String(item.route);
           const isActive =
-            routeStr === "/"
+            item.route === "/"
               ? pathname === "/" || pathname === ""
-              : pathname.startsWith(routeStr);
+              : pathname.startsWith(item.route);
 
           return (
             <Pressable
-              key={routeStr}
+              key={item.route}
               onPress={() => {
                 if (!isActive) {
-                  router.replace(item.route);
+                  router.replace(item.route as Href);
                 }
               }}
               style={[styles.navItem, isActive && styles.navItemActive]}
