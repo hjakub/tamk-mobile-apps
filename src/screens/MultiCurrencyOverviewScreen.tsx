@@ -20,6 +20,8 @@ interface RateRow {
   convertedAmount: string;
 }
 
+const MAX_INPUT_LENGTH = 15;
+
 export function MultiCurrencyOverviewScreen() {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 768;
@@ -111,7 +113,10 @@ export function MultiCurrencyOverviewScreen() {
               />
               <TextInput
                 value={amountText}
-                onChangeText={setAmountText}
+                onChangeText={(text) =>
+                  setAmountText(text.slice(0, MAX_INPUT_LENGTH))
+                }
+                maxLength={MAX_INPUT_LENGTH}
                 keyboardType="decimal-pad"
                 placeholder="1.00"
                 placeholderTextColor="#475569"

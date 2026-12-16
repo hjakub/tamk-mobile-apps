@@ -10,6 +10,8 @@ interface ConverterSectionProps {
   isDesktop: boolean;
 }
 
+const MAX_INPUT_LENGTH = 16;
+
 export function ConverterSection({ isDesktop }: ConverterSectionProps) {
   const addEntry = useHistoryStore((state) => state.addEntry);
 
@@ -108,7 +110,10 @@ export function ConverterSection({ isDesktop }: ConverterSectionProps) {
           <View style={styles.fieldValueGroup}>
             <TextInput
               value={amountText}
-              onChangeText={setAmountText}
+              onChangeText={(text) =>
+                setAmountText(text.slice(0, MAX_INPUT_LENGTH))
+              }
+              maxLength={MAX_INPUT_LENGTH}
               keyboardType="decimal-pad"
               placeholder="0.00"
               placeholderTextColor="#475569"
